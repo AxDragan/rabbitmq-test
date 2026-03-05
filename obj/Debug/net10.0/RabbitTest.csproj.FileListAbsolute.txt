@@ -16,3 +16,4 @@ C:\Users\drdo\OneDrive - Axelent Group\source\tools test26\RabbitTest\obj\Debug\
 C:\Users\drdo\OneDrive - Axelent Group\source\tools test26\RabbitTest\obj\Debug\net10.0\RabbitTest.pdb
 C:\Users\drdo\OneDrive - Axelent Group\source\tools test26\RabbitTest\obj\Debug\net10.0\RabbitTest.genruntimeconfig.cache
 C:\Users\drdo\OneDrive - Axelent Group\source\tools test26\RabbitTest\obj\Debug\net10.0\ref\RabbitTest.dll
+C:\Users\drdo\OneDrive - Axelent Group\source\tools test26\RabbitTest\obj\Debug\net10.0\RabbitTest.sourcelink.json
