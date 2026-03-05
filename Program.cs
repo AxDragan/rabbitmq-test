@@ -1,7 +1,9 @@
 ﻿using RabbitMQ.Client;
+using RabbitMQ.Client.Events;
 using System.Text;
 
 var factory = new ConnectionFactory { HostName = "localhost" };
+
 using var connection = await factory.CreateConnectionAsync();
 using var channel = await connection.CreateChannelAsync();
 
@@ -12,14 +14,23 @@ await channel.QueueDeclareAsync(
     autoDelete: false,
     arguments: null);
 
-const string message = "Hello World!";
-var body = Encoding.UTF8.GetBytes(message);
+Console.WriteLine(" [*] Waiting for messages.");
 
-await channel.BasicPublishAsync(
-    exchange: string.Empty,
-    routingKey: "hello",
-    body: body);
+var consumer = new AsyncEventingBasicConsumer(channel);
 
-Console.WriteLine($" [x] Sent {message}");
-Console.WriteLine("Press [enter] to exit.");
+consumer.ReceivedAsync += async (model, ea) =>
+{
+    var body = ea.Body.ToArray();
+    var message = Encoding.UTF8.GetString(body);
+
+    Console.WriteLine($" [x] Received {message}");
+    await Task.CompletedTask;
+};
+
+await channel.BasicConsumeAsync(
+    queue: "hello",
+    autoAck: true,
+    consumer: consumer);
+
+Console.WriteLine(" Press [enter] to exit.");
 Console.ReadLine();
